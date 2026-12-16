@@ -48,4 +48,4 @@ source.start().then(() => {
   console.log("[Addon Ready] Telegram music source initialized");
   const host = publicUrl || "https://<your-service>.onrender.com";
   console.log(`[Addon] BitChord manifest: ${host}${openAccess ? "" : "/<ADDON_SECRET>"}/manifest.json`);
-}).catch((e) => { console.error("[Startup Failed]", e.message); process.exit(1); });
+}).catch((e) => { console.error("[Startup Failed]", e?.stack || e?.message || String(e)); process.exit(1); });
