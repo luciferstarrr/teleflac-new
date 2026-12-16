@@ -262,6 +262,18 @@ button:disabled{opacity:.45;cursor:wait;box-shadow:none}
       name: `Telegram Music${count}`,
       version,
       resources: ["search", "stream"],
+      settings: [{
+        key: "quality",
+        type: "select",
+        label: "Audio quality",
+        default: "max",
+        options: [
+          { value: "max", label: "Max (best available)" },
+          { value: "lossless", label: "Lossless" },
+          { value: "high", label: "High" },
+          { value: "low", label: "Low" },
+        ],
+      }],
       allowDownloads: 1,
       checkValidLossless: 0,
     });
